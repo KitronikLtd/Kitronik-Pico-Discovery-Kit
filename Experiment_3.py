@@ -2,7 +2,8 @@ import machine
 
 #Setup the onboard LED Pin as an output
 LED = machine.Pin(25,machine.Pin.OUT)
-Button = machine.Pin(0,machine.Pin.IN,machine.Pin.PULL_DOWN)
+#Button is wired from the pin to GND, so pressed = 0
+Button = machine.Pin(0,machine.Pin.IN,machine.Pin.PULL_UP)
 LEDState = False
 
 #This IRQ Handler toggles the variable we use to light the 
@@ -16,7 +17,7 @@ def ButtonIRQHandler(pin):
         LEDState = True
  
 #setup the IRQ and hook it to the handler
-Button.irq(trigger = machine.Pin.IRQ_RISING,
+Button.irq(trigger = machine.Pin.IRQ_FALLING,
            handler =  ButtonIRQHandler)   
           
 #now loop and light the LED with the LED State

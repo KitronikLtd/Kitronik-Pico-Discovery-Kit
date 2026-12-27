@@ -4,11 +4,11 @@ import machine
 LED1 = machine.Pin(25,machine.Pin.OUT)
 LED2 = machine.Pin(10,machine.Pin.OUT)
 
-#Setup 2 digital inputs for buttons
+#Setup 2 digital inputs for buttons (wired from the pin to GND, so pressed = 0)
 ButtonA  = machine.Pin(0, machine.Pin.IN, 
-                       machine.Pin.PULL_DOWN)
+                       machine.Pin.PULL_UP)
 ButtonB  = machine.Pin(1,machine.Pin.IN,
-                       machine.Pin.PULL_DOWN)
+                       machine.Pin.PULL_UP)
 
 #initialise the LEDs as ‘Off’                       
 LEDState1 = False
@@ -36,9 +36,9 @@ def ButtonBIRQHandler(pin):
             LEDState2 = True
      
 #setup the IRQ and hook it to the handler
-ButtonA.irq(trigger = machine.Pin.IRQ_RISING, 
+ButtonA.irq(trigger = machine.Pin.IRQ_FALLING, 
             handler =  ButtonAIRQHandler)   
-ButtonB.irq(trigger = machine.Pin.IRQ_RISING, 
+ButtonB.irq(trigger = machine.Pin.IRQ_FALLING, 
             handler =  ButtonBIRQHandler)   
 
 #now loop and light each LED with its LED State

@@ -2,9 +2,9 @@ import machine
 import utime
 import _thread
 
-#Setup 2 digital inputs for buttons
-ButtonA  = machine.Pin(0, machine.Pin.IN, machine.Pin.PULL_DOWN)
-ButtonB  = machine.Pin(1,machine.Pin.IN, machine.Pin.PULL_DOWN)
+#Setup 2 digital inputs for buttons (wired from the pin to GND, so pressed = 0)
+ButtonA  = machine.Pin(0, machine.Pin.IN, machine.Pin.PULL_UP)
+ButtonB  = machine.Pin(1,machine.Pin.IN, machine.Pin.PULL_UP)
                       
 #Setup 6 digital outputs to drive LEDs 
 Red = machine.Pin(10,machine.Pin.OUT) 
@@ -56,8 +56,8 @@ def ButtonIRQHandler(pin):
 
 
 #setup the IRQ and hook it to the handler
-ButtonA.irq(trigger = machine.Pin.IRQ_RISING, handler =  ButtonIRQHandler)   
-ButtonB.irq(trigger = machine.Pin.IRQ_RISING, handler =  ButtonIRQHandler)   
+ButtonA.irq(trigger = machine.Pin.IRQ_FALLING, handler =  ButtonIRQHandler)   
+ButtonB.irq(trigger = machine.Pin.IRQ_FALLING, handler =  ButtonIRQHandler)   
 
 #Setup the intial Light states  - 
 #Road stopped, pedestrian stopped, wait off.
@@ -92,3 +92,4 @@ while True:
         Red.value(1)
         Yellow.value(0)
         utime.sleep(2)
+
